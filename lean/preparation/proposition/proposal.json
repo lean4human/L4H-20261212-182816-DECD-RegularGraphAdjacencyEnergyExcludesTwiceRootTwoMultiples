@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple regular graph.",
+      "id": "graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (r : ℕ), G.IsRegularOfDegree r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its adjacency energy $E_A(G)$ is the sum of the absolute values of the eigenvalues of its adjacency matrix, counted with multiplicity.",
+      "id": "energy",
+      "lean_fragment": "let adjacencyEnergy {V : Type} [Fintype V] (G : SimpleGraph V) : ℝ := by\n    classical\n    let spectrum : Multiset ℝ :=\n      Finset.univ.val.map (RCLike.ofReal ∘ (G.isHermitian_adjMatrix ℝ).eigenvalues)\n    exact (spectrum.map fun x => |x - 0|).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common vertex degree $r$ is a nonnegative integer.",
+      "id": "degree",
+      "lean_fragment": "(r : ℕ), G.IsRegularOfDegree r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, the conjecture asserts that",
+      "id": "multiplier",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E_A(G)\\ne 2k\\sqrt{2}.$$",
+      "id": "exclusion",
+      "lean_fragment": "adjacencyEnergy G ≠ 2 * (k : ℝ) * Real.sqrt 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Disconnected graphs, graphs of degree zero, and the empty graph are included.",
+      "id": "boundaries",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (r : ℕ), G.IsRegularOfDegree r →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exclusion for every finite simple regular graph and every positive integer multiplier. It spells out the eigenvalue multiplicity convention.",
+      "credit": "Harishchandra S. Ramane and Deepa V. Kitturmath proposed the conjecture in their 2023 article. Trureturing supplied a formal proof of the full exclusion.",
+      "motivation": "Regularity constrains the sum of the absolute adjacency eigenvalues. The authors single out the positive integer multiples of twice the square root of two.",
+      "statement": "Let $G$ be a finite simple regular graph. Its adjacency energy $E_A(G)$ is the sum of the absolute values of the eigenvalues of its adjacency matrix, counted with multiplicity. For every positive integer $k$, the conjecture asserts that\n\n$$E_A(G)\\ne 2k\\sqrt{2}.$$",
+      "title": "Ramane and Kitturmath’s conjecture on the adjacency energy of regular graphs"
+    },
+    "zh": {
+      "contribution": "目标将全部有限正则简单图和所有正整数倍数纳入同一命题，并明确邻接矩阵特征值按重数计。",
+      "credit": "Harishchandra S. Ramane 和 Deepa V. Kitturmath 在二零二三年的论文中提出猜想。Trureturing 给出了覆盖完整排除结论的形式化证明。",
+      "motivation": "图的正则性限制了邻接矩阵特征值的绝对值之和可以取哪些值。作者提出排除两倍根号二的所有正整数倍。",
+      "statement": "设 $G$ 为有限正则简单图。其邻接能量 $E_A(G)$ 为邻接矩阵的全部特征值的绝对值之和，按重数计。猜想断言，对每个正整数 $k$，均有\n\n$$E_A(G)\\ne 2k\\sqrt{2}.$$",
+      "title": "Ramane 与 Kitturmath 的正则图邻接能量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-182816-DECD-RegularGraphAdjacencyEnergyExcludesTwiceRootTwoMultiples",
+  "review_scope": {
+    "boundary_cases": "Disconnected and degree-zero graphs are included. The empty graph has empty spectrum and zero energy.",
+    "correspondence": {
+      "conclusion": "The adjacency energy differs from twice the multiplier times the square root of two for each qualifying graph and multiplier.",
+      "correspondence": "The graph binders encode finite simple graphs, the degree predicate captures regularity and the inequality expresses the exclusion in the publisher abstract.",
+      "definitions": "The frozen manuscript sums absolute real adjacency eigenvalues with multiplicity in a finite simple graph.",
+      "hypotheses": "The graph has a common nonnegative integer degree and the multiplier ranges over all positive integers.",
+      "reviewer": "site-review-cjT2ycZ8EThdcV4rx4joLqDiMonUcJsgm6xzG6FFo-o",
+      "scope": "The audit covers the original conjecture in the archived publisher abstract under the finite simple graph convention stated in the frozen manuscript.",
+      "source_statement": "The final sentence of the publisher abstract excludes adjacency energy equal to twice a positive integer times the square root of two in regular graphs."
+    },
+    "dependencies": "The frozen target uses Mathlib. The candidate proof cites the fixed Trureturing result for the same spectral sum and the same exclusion.",
+    "domains": "The vertex type is finite, the degree is natural, the multiplier is positive integral and adjacency energy is real.",
+    "nonvacuity": "The one-edge graph has common degree one, and one is an admissible multiplier.",
+    "preparer": "site-publication-e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
+    "reviewer": "site-review-cjT2ycZ8EThdcV4rx4joLqDiMonUcJsgm6xzG6FFo-o",
+    "source_sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3",
+    "target_digest": "39518acb5dddecb81ac8ccc9154791df1da93aa6142d349ba96b3a6a28816499"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harishchandra S. Ramane",
+      "Deepa V. Kitturmath"
+    ],
+    "locator": "Ramane and Kitturmath’s 2023 article, final sentence of the publisher’s abstract.",
+    "path": "README.md",
+    "prior_credit": "Harishchandra S. Ramane and Deepa V. Kitturmath posed the conjecture. Trureturing formalized a proof covering the entire stated range of finite simple regular graphs and positive integer multipliers.",
+    "revision": "e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
+    "sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3"
+  },
+  "source_digest": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3",
+  "sources": {
+    "README.md": {
+      "sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let adjacencyEnergy {V : Type} [Fintype V] (G : SimpleGraph V) : ℝ := by\n    classical\n    let spectrum : Multiset ℝ :=\n      Finset.univ.val.map (RCLike.ofReal ∘ (G.isHermitian_adjMatrix ℝ).eigenvalues)\n    exact (spectrum.map fun x => |x - 0|).sum\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (r : ℕ), G.IsRegularOfDegree r →\n      ∀ k : ℕ, 0 < k → adjacencyEnergy G ≠ 2 * (k : ℝ) * Real.sqrt 2\n",
+    "state": "preparing",
+    "target_digest": "39518acb5dddecb81ac8ccc9154791df1da93aa6142d349ba96b3a6a28816499"
+  },
+  "target_id": "proposition"
+}

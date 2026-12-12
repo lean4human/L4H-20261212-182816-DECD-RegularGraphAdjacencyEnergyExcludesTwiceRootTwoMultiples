@@ -24,6 +24,30 @@
           "value": "这个猜想指出，正则性使邻接矩阵特征值的绝对值之和避开一族无穷多个值。"
         }
       },
+      "review": {
+        "boundary_cases": "Disconnected and degree-zero graphs are included. The empty graph has empty spectrum and zero energy.",
+        "correspondence": {
+          "conclusion": "The adjacency energy differs from twice the multiplier times the square root of two for each qualifying graph and multiplier.",
+          "correspondence": "The graph binders encode finite simple graphs, the degree predicate captures regularity and the inequality expresses the exclusion in the publisher abstract.",
+          "definitions": "The frozen manuscript sums absolute real adjacency eigenvalues with multiplicity in a finite simple graph.",
+          "hypotheses": "The graph has a common nonnegative integer degree and the multiplier ranges over all positive integers.",
+          "reviewer": "site-review-cjT2ycZ8EThdcV4rx4joLqDiMonUcJsgm6xzG6FFo-o",
+          "scope": "The audit covers the original conjecture in the archived publisher abstract under the finite simple graph convention stated in the frozen manuscript.",
+          "source_statement": "The final sentence of the publisher abstract excludes adjacency energy equal to twice a positive integer times the square root of two in regular graphs."
+        },
+        "dependencies": "The frozen target uses Mathlib. The candidate proof cites the fixed Trureturing result for the same spectral sum and the same exclusion.",
+        "domains": "The vertex type is finite, the degree is natural, the multiplier is positive integral and adjacency energy is real.",
+        "evidence": {
+          "audit_sha256": "7c01853296673ebfb6cc2b9ab7800201bda14baf00c8a05c30b7ecf3efe4c458",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3626646ff4a270991f91932e04c03d6ee52d9d3e28087fc1fb3c9807f12c676a"
+        },
+        "nonvacuity": "The one-edge graph has common degree one, and one is an admissible multiplier.",
+        "preparer": "site-publication-e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
+        "reviewer": "site-review-cjT2ycZ8EThdcV4rx4joLqDiMonUcJsgm6xzG6FFo-o",
+        "source_sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3",
+        "target_digest": "39518acb5dddecb81ac8ccc9154791df1da93aa6142d349ba96b3a6a28816499"
+      },
       "source": {
         "authors": [
           "Harishchandra S. Ramane",
@@ -35,7 +59,7 @@
         "revision": "e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
         "sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39518acb5dddecb81ac8ccc9154791df1da93aa6142d349ba96b3a6a28816499"
     }
   }
