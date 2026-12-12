@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-182816-DECD-RegularGraphAdjacencyEnergyExcludesTwiceRootTwoMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple regular graph. Its adjacency energy $E_A(G)$ is the sum of the absolute values of the eigenvalues of its adjacency matrix, counted with multiplicity. For every positive integer $k$, the conjecture asserts that\n\n$$E_A(G)\\ne 2k\\sqrt{2}.$$",
+          "title": "Ramane and Kitturmath’s conjecture on the adjacency energy of regular graphs",
+          "value": "The conjecture identifies an infinite family of values excluded by regularity for the sum of the absolute adjacency eigenvalues."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限正则简单图。其邻接能量 $E_A(G)$ 为邻接矩阵的全部特征值的绝对值之和，按重数计。猜想断言，对每个正整数 $k$，均有\n\n$$E_A(G)\\ne 2k\\sqrt{2}.$$",
+          "title": "Ramane 与 Kitturmath 的正则图邻接能量猜想",
+          "value": "这个猜想指出，正则性使邻接矩阵特征值的绝对值之和避开一族无穷多个值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Harishchandra S. Ramane",
+          "Deepa V. Kitturmath"
+        ],
+        "locator": "Ramane and Kitturmath’s 2023 article, final sentence of the publisher’s abstract.",
+        "path": "README.md",
+        "prior_credit": "Harishchandra S. Ramane and Deepa V. Kitturmath posed the conjecture. Trureturing formalized a proof covering the entire stated range of finite simple regular graphs and positive integer multipliers.",
+        "revision": "e62457aad421cd2f5f5fe81c1350fe62e5fb4efc",
+        "sha256": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3"
+      },
+      "state": "preparing",
+      "target_digest": "39518acb5dddecb81ac8ccc9154791df1da93aa6142d349ba96b3a6a28816499"
+    }
+  }
 }
