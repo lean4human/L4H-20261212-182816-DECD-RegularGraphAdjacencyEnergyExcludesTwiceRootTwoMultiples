@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders allow disconnected graphs, edgeless graphs and the empty vertex type.",
+      "clause": "graph",
+      "conclusion": "The same energy exclusion applies to every simple graph that meets the common-degree hypothesis.",
+      "definitions": "A simple graph has symmetric adjacency with no self-loops. The regularity predicate fixes the degree at every vertex.",
+      "dependencies": "The graph type, vertex degree and regularity predicate come from Mathlib.",
+      "hypotheses": "Regularity is the graph hypothesis. Finiteness and decidability support enumeration and the adjacency matrix.",
+      "nonvacuity": "Two vertices joined by one edge satisfy the graph hypothesis with common degree one.",
+      "quantifiers": "The binders range over every finite vertex type, its simple graphs and all natural-number degrees.",
+      "scope_and_credit": "The authors state the exclusion for regular graphs in the publisher abstract. The frozen manuscript makes the finite simple graph convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty spectrum contributes zero by the empty sum convention. A zero adjacency matrix has only zero eigenvalues.",
+      "clause": "energy",
+      "conclusion": "The left side of the exclusion is the uncentered sum of absolute real adjacency eigenvalues with multiplicity.",
+      "definitions": "Mapping the vertex-indexed Hermitian eigenvalue family into a multiset retains each indexed occurrence before summing absolute values.",
+      "dependencies": "The definition uses Mathlib real adjacency matrices, Hermitian eigenvalues and multiset mapping and summation.",
+      "hypotheses": "Symmetric adjacency makes the real adjacency matrix Hermitian for every simple graph.",
+      "nonvacuity": "The one-edge graph has adjacency eigenvalues one and minus one, giving positive energy.",
+      "quantifiers": "An adjacency energy is defined for every finite simple graph and then used under the regularity hypothesis.",
+      "scope_and_credit": "The authors specify adjacency energy in the final sentence. The frozen manuscript gives its standard spectral definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph is regular of degree zero. The degree predicate is vacuous on the empty vertex type.",
+      "clause": "degree",
+      "conclusion": "Under the degree condition, the exclusion applies to every positive integer multiplier.",
+      "definitions": "The Mathlib predicate requires the degree of each vertex to equal the specified natural number.",
+      "dependencies": "Mathlib provides vertex degrees and their common-degree predicate on finite simple graphs.",
+      "hypotheses": "The regularity condition covers equality of degrees at every natural-number degree, including zero.",
+      "nonvacuity": "The one-edge graph realizes degree one, and a single isolated vertex realizes degree zero.",
+      "quantifiers": "The common degree ranges over the natural numbers, and the same degree applies at every vertex.",
+      "scope_and_credit": "The authors use regular graphs in the abstract. The degree parameter in the manuscript spells out that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the first allowed multiplier. The strict inequality on the multiplier excludes zero.",
+      "clause": "multiplier",
+      "conclusion": "The exclusion holds separately for every positive integer multiplier with no upper bound.",
+      "definitions": "Each positive integer corresponds to a unique positive natural number and is cast to a real when forming the excluded value.",
+      "dependencies": "Lean provides natural-number positivity and the natural-to-real cast used in the inequality.",
+      "hypotheses": "The multiplier must be strictly positive for every graph that meets the regularity hypothesis.",
+      "nonvacuity": "One gives a concrete admissible multiplier for any finite simple regular graph.",
+      "quantifiers": "A universal natural-number binder under strict positivity ranges over all positive integers.",
+      "scope_and_credit": "Ramane and Kitturmath explicitly specify a positive integer in the abstract’s final sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even at multiplier one the forbidden value is positive. Edgeless and empty graphs have zero energy.",
+      "clause": "exclusion",
+      "conclusion": "The source rules out an equality for any such pair. The Lean target expresses the same universal inequality.",
+      "definitions": "The right side is two times the real value of the multiplier times the real square root of two.",
+      "dependencies": "The conclusion uses real multiplication and the real square root from Mathlib.",
+      "hypotheses": "The inequality is conditional on regularity and a strictly positive integer multiplier.",
+      "nonvacuity": "For a regular graph with one edge the energy is two, yielding a concrete comparison at multiplier one.",
+      "quantifiers": "The inequality is required for each pair of a qualifying graph and a qualifying multiplier.",
+      "scope_and_credit": "Ramane and Kitturmath posed the exclusion. The pinned Trureturing theorem proves the complete conjecture in that direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph has zero energy and meets the vacuous vertex condition for every degree parameter.",
+      "clause": "boundaries",
+      "conclusion": "The same inequality applies to disconnected graphs, degree-zero graphs and the empty graph.",
+      "definitions": "Regularity compares degrees at every vertex. The spectral sum is defined also on an empty spectrum.",
+      "dependencies": "Mathlib finite types and multisets supply the empty enumeration and the empty sum.",
+      "hypotheses": "The only graph hypothesis on a finite simple graph is a common natural-number degree.",
+      "nonvacuity": "Two disjoint edges form a positive-degree disconnected regular graph. One isolated vertex realizes degree zero.",
+      "quantifiers": "The finite graph binders allow any number of connected components and allow zero vertices.",
+      "scope_and_credit": "These are boundary cases of the finite simple regular graph convention used for the authors’ conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3626646ff4a270991f91932e04c03d6ee52d9d3e28087fc1fb3c9807f12c676a",
+  "repository": "lean4human/L4H-20261212-182816-DECD-RegularGraphAdjacencyEnergyExcludesTwiceRootTwoMultiples",
+  "reviewer_operation": "site-review-cjT2ycZ8EThdcV4rx4joLqDiMonUcJsgm6xzG6FFo-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of the archived publisher abstract identifies the full conjecture by specifying regular graphs, adjacency energy, the exact excluded values and the strictly positive integer domain of the multiplier. The frozen manuscript and Lean target account for each clause and spell out the finite simple graph and spectral conventions. The article body and the later corrigendum were unavailable in the verified text for this comparison.",
+  "source_digest": "0053174a6b3f89cb361000a714082046472923425e7444602b8c6e51921cd7d3",
+  "target_id": "proposition"
+}
